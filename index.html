@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101321">
+<title>Toggle Selector UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>TOGGLE SELECTOR UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="demo basic-demo">
+    <h2>BASIC TOGGLE SELECTOR</h2>
+    <div class="demo-panel basic-panel">
+      <div class="basic-select-wrap">
+        <button class="basic-select" id="basicSelect" type="button" aria-expanded="false" aria-controls="basicOptions">
+          <span class="private-icon" id="basicIcon" aria-hidden="true">▣</span>
+          <span id="basicValue">Private</span>
+          <svg class="chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+        </button>
+        <div class="basic-options" id="basicOptions" hidden>
+          <button type="button" data-value="private"><span>▣</span>Private</button>
+          <button type="button" data-value="public"><span>◎</span>Public</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="follow-banner">FOLLOW FOR MORE UI INSPIRATION</div>
+
+  <section class="demo premium-demo">
+    <h2>PREMIUM TOGGLE SELECTOR</h2>
+    <div class="demo-panel premium-panel">
+      <div class="premium-selector" id="premiumSelector">
+        <div class="active-slider" id="activeSlider"></div>
+        <button class="premium-option selected" type="button" data-value="private" aria-pressed="true">
+          <span class="option-icon lock-icon" aria-hidden="true">▣</span><span>Private</span>
+        </button>
+        <button class="premium-option" type="button" data-value="public" aria-pressed="false">
+          <span class="option-icon globe-icon" aria-hidden="true">◎</span><span>Public</span>
+        </button>
+      </div>
+
+      <div class="premium-dropdown-wrap">
+        <button class="premium-dropdown" id="premiumDropdownButton" type="button" aria-expanded="false" aria-controls="premiumDropdown">
+          <span class="dropdown-icon" id="premiumDropdownIcon">▣</span>
+          <span id="premiumDropdownText">Private</span>
+          <svg class="chevron" id="premiumChevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+        </button>
+        <div class="premium-dropdown-menu" id="premiumDropdown" hidden>
+          <button type="button" data-value="private"><span>▣</span>Private</button>
+          <button type="button" data-value="public"><span>◎</span>Public</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="code-panels" aria-label="Source code previews">
+    <article class="code-panel">
+      <div class="code-head"><span class="traffic"><i></i><i></i><i></i></span>HTML</div>
+      <pre><code>&lt;div class="selector-wrapper" id="premiumWrapper"&gt;
+  &lt;button class="selector-box premium-selector"
+    id="premiumToggleButton"
+    aria-expanded="false"&gt;
+    &lt;span class="selected-icon"&gt;▣&lt;/span&gt;
+    &lt;span class="selected-text"&gt;Private&lt;/span&gt;
+    &lt;span class="arrow"&gt;⌄&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="dropdown premium-dropdown"&gt;
+    &lt;span class="active-slider"&gt;&lt;/span&gt;
+    &lt;button class="option active"&gt;
+      Private
+    &lt;/button&gt;
+    &lt;button class="option"&gt;Public&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </article>
+    <article class="code-panel">
+      <div class="code-head"><span class="traffic"><i></i><i></i><i></i></span>CSS</div>
+      <pre><code>.premium-select {
+  background: linear-gradient(135deg,#fff,#dce5ff);
+  box-shadow: 0 6px 24px rgba(91,124,255,.18);
+  border-radius: 50px;
+  padding: 8px 24px;
+  transition: box-shadow .3s ease, transform .3s ease;
+}
+.premium-dropdown.show {
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+.active-slider {
+  width: calc(50% - 10.5px);
+  background: linear-gradient(135deg,#344051,#0a1128);
+}
+.active-slider.moving {
+  animation: gooeyStretch .62s ease-in-out;
+}</code></pre>
+    </article>
+    <article class="code-panel code-wide">
+      <div class="code-head"><span class="traffic"><i></i><i></i><i></i></span>JavaScript</div>
+      <pre><code>premiumDropdown.onclick = e =&gt; {
+  const option = e.target.closest(".option");
+  if (!option) return;
+  const value = option.dataset.value;
+  setSelectedValue(value);
+};</code></pre>
+    </article>
+  </section>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
